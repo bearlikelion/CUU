@@ -1,0 +1,13 @@
+# Python dependencies for the .spud extraction toolkit (tools/CUU).
+#
+# Core extraction works with NO Python deps if the system `zstd` CLI is present
+# (the toolkit shells out to it as a fallback). Install these for in-process
+# zstd and the optional converters.
+
+zstandard          # fast in-process zstd decompression (falls back to `zstd` CLI)
+Pillow             # save decoded textures as PNG
+texture2ddecoder   # decode BCn (DXT1/3/5, BC4/5/6/7) block-compressed DDS
+
+# External tools (NOT pip-installable) used by convert.py when present:
+#   vgmstream-cli  -> converts Wwise .wem / .bnk audio to .wav
+#                     (Arch: `pacman -S vgmstream`; or build from vgmstream repo)

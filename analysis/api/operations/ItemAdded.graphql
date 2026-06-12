@@ -1,0 +1,462 @@
+query ItemAdded($id: String!, $shard: Int!) {
+  item(id: $id, shard: $shard) {
+    ...InventoryItem
+  }
+}
+
+fragment InventoryItem on Item {
+  id
+  givenName
+  stackHash
+  containerColor {
+    ...ContainerColor
+  }
+  location {
+    ...ItemLocation
+  }
+  actions {
+    ...ItemActions
+  }
+  stats {
+    ...ItemStats
+  }
+  equiprequirement {
+    ...EquipRequirement
+  }
+  staticDefinition {
+    id
+    numericItemDefID
+    description
+    name
+    iconUrl
+    itemType
+    defaultResourceID
+    deploySettings {
+      resourceID
+      isDoor
+      snapToGround
+      rotateYaw
+      rotatePitch
+      rotateRoll
+    }
+    gearSlotSets {
+      gearSlots {
+        ...GearSlotDefRef
+      }
+    }
+    isVox
+  }
+  containerDrawers {
+    ...ContainerDrawers
+  }
+  permissibleHolder {
+    ...PermissibleHolder
+  }
+}
+
+fragment ContainerColor on ColorRGBA {
+  r
+  g
+  b
+  a
+  rgba
+  hex
+  hexa
+}
+
+fragment ItemLocation on ItemLocationDescription {
+  inContainer {
+    position
+  }
+  inventory {
+    position
+  }
+  equipped {
+    gearSlots {
+      id
+    }
+  }
+}
+
+fragment ItemActions on ItemActionDefGQL {
+  id
+  name
+  cooldownSeconds
+  enabled
+  lastTimePerformed
+  uIReaction
+  showWhenDisabled
+}
+
+fragment ItemStats on ItemStatsDescription {
+  item {
+    ...BasicItem
+  }
+  alloy {
+    ...AlloyStats
+  }
+  substance {
+    ...SubstanceStats
+  }
+  weapon {
+    ...WeaponStats
+  }
+  armor {
+    ...ArmorParts
+  }
+  armorBySubpart {
+    ...ArmorBySubpart
+  }
+  durability {
+    ...DurabilityStats
+  }
+  block {
+    ...BuildingBlockStats
+  }
+}
+
+fragment BasicItem on ItemStat_Single {
+  quality
+  selfMass
+  totalMass
+  encumbrance
+  agilityRequirement
+  dexterityRequirement
+  strengthRequirement
+  vitalityRequirement
+  enduranceRequirement
+  attunementRequirement
+  willRequirement
+  faithRequirement
+  resonanceRequirement
+  unitCount
+}
+
+fragment AlloyStats on AlloyStat_Single {
+  unitHealth
+  unitMass
+  massBonus
+  encumbranceBonus
+  maxRepairPointsBonus
+  maxHealthBonus
+  healthLossPerUseBonus
+  weightBonus
+  strengthRequirementBonus
+  dexterityRequirementBonus
+  vitalityRequirementBonus
+  enduranceRequirementBonus
+  attunementRequirementBonus
+  willRequirementBonus
+  faithRequirementBonus
+  resonanceRequirementBonus
+  fractureThresholdBonus
+  fractureChanceBonus
+  densityBonus
+  malleabilityBonus
+  meltingPointBonus
+  hardnessBonus
+  fractureBonus
+  armorClassBonus
+  resistSlashingBonus
+  resistPiercingBonus
+  resistCrushingBonus
+  resistAcidBonus
+  resistPoisonBonus
+  resistDiseaseBonus
+  resistEarthBonus
+  resistWaterBonus
+  resistFireBonus
+  resistAirBonus
+  resistLightningBonus
+  resistFrostBonus
+  resistLifeBonus
+  resistMindBonus
+  resistSpiritBonus
+  resistRadiantBonus
+  resistDeathBonus
+  resistShadowBonus
+  resistChaosBonus
+  resistVoidBonus
+  resistArcaneBonus
+  mitigateBonus
+  piercingDamageBonus
+  piercingArmorPenetrationBonus
+  falloffMinDistanceBonus
+  falloffReductionBonus
+  slashingDamageBonus
+  slashingBleedBonus
+  slashingArmorPenetrationBonus
+  crushingDamageBonus
+  fallbackCrushingDamageBonus
+  distruptionBonus
+  stabilityBonus
+  deflectionAmountBonus
+  deflectionRecoveryBonus
+  knockbackAmountBonus
+  staminaCostBonus
+  physicalPreparationTimeBonus
+  physicalRecoveryTimeBonus
+}
+
+fragment SubstanceStats on SubstanceStat_Single {
+  unitHealth
+  magicalResistance
+  meltingPoint
+  massFactor
+  hardnessFactor
+  elasticity
+  fractureChance
+  unitMass
+}
+
+fragment WeaponStats on WeaponStat_Single {
+  piercingDamage
+  piercingBleed
+  piercingArmorPenetration
+  slashingDamage
+  slashingBleed
+  slashingArmorPenetration
+  crushingDamage
+  fallbackCrushingDamage
+  disruption
+  deflectionAmount
+  physicalProjectileSpeed
+  knockbackAmount
+  stability
+  falloffMinDistance
+  falloffMaxDistance
+  falloffReduction
+  deflectionRecovery
+  staminaCost
+  physicalPreparationTime
+  physicalRecoveryTime
+  range
+}
+
+fragment ArmorParts on ArmorStatSet {
+  statsPerSlot {
+    gearSlot {
+      ...GearSlotDefRef
+    }
+    stats {
+      armorClass
+    }
+    resistances {
+      ...DamageTypeValues
+    }
+    mitigations {
+      ...DamageTypeValues
+    }
+  }
+}
+
+fragment GearSlotDefRef on GearSlotDefRef {
+  id
+  subpartIDs
+}
+
+fragment DamageTypeValues on DamageType_Single {
+  slashing
+  piercing
+  crushing
+  physical
+  acid
+  poison
+  disease
+  earth
+  water
+  fire
+  air
+  lightning
+  frost
+  elemental
+  life
+  mind
+  spirit
+  radiant
+  light
+  death
+  shadow
+  chaos
+  void
+  dark
+  arcane
+}
+
+fragment ArmorBySubpart on ArmorStatBySubpart {
+  subPartId
+  resistances {
+    ...DamageTypeValues
+  }
+}
+
+fragment DurabilityStats on DurabilityStat_Single {
+  maxRepairPoints
+  maxHealth
+  fractureThreshold
+  fractureChance
+  currentRepairPoints
+  currentHealth
+  healthLossPerUse
+}
+
+fragment BuildingBlockStats on BuildingBlockStat_Single {
+  compressiveStrength
+  shearStrength
+  tensileStrength
+  density
+  healthUnits
+  buildTimeUnits
+  unitMass
+}
+
+fragment EquipRequirement on ItemEquipRequirement {
+  status
+  requirementDescription
+  errorDescription
+}
+
+fragment ContainerDrawers on ContainerDrawerGQL {
+  id
+  requirements {
+    ...Requirements
+  }
+  containedItems {
+    ...ContainedItems
+  }
+  stats {
+    ...ContainerStats
+  }
+}
+
+fragment Requirements on RequirementDef {
+  description
+  icon
+}
+
+fragment ContainedItems on Item {
+  id
+  givenName
+  stackHash
+  containerColor {
+    ...ContainerColor
+  }
+  location {
+    ...ItemLocation
+  }
+  actions {
+    ...ItemActions
+  }
+  stats {
+    ...ItemStats
+  }
+  equiprequirement {
+    ...EquipRequirement
+  }
+  staticDefinition {
+    id
+    description
+    name
+    iconUrl
+    itemType
+    defaultResourceID
+    deploySettings {
+      resourceID
+      isDoor
+      snapToGround
+      rotateYaw
+      rotatePitch
+      rotateRoll
+    }
+    gearSlotSets {
+      gearSlots {
+        ...GearSlotDefRef
+      }
+    }
+    isVox
+  }
+  permissibleHolder {
+    ...PermissibleHolder
+  }
+  containerDrawers {
+    id
+    requirements {
+      ...Requirements
+    }
+    stats {
+      ...ContainerStats
+    }
+    containedItems {
+      id
+      givenName
+      stackHash
+      containerColor {
+        ...ContainerColor
+      }
+      location {
+        ...ItemLocation
+      }
+      actions {
+        ...ItemActions
+      }
+      stats {
+        ...ItemStats
+      }
+      equiprequirement {
+        ...EquipRequirement
+      }
+      staticDefinition {
+        id
+        description
+        name
+        iconUrl
+        itemType
+        defaultResourceID
+        deploySettings {
+          resourceID
+          isDoor
+          snapToGround
+          rotateYaw
+          rotatePitch
+          rotateRoll
+        }
+        gearSlotSets {
+          gearSlots {
+            ...GearSlotDefRef
+          }
+        }
+        isVox
+      }
+      permissibleHolder {
+        ...PermissibleHolder
+      }
+    }
+  }
+}
+
+fragment PermissibleHolder on FlagsPermissibleHolderGQL {
+  userPermissions
+  userGrants {
+    permissions
+    target {
+      targetType
+      description
+    }
+  }
+  permissibleSets {
+    keyType
+    isActive
+    permissibles {
+      permissions
+      target {
+        targetType
+        description
+      }
+    }
+  }
+}
+
+fragment ContainerStats on ContainerDefStat_Single {
+  maxItemCount
+  maxItemMass
+}

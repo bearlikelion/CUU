@@ -1,0 +1,19 @@
+{
+  "name": "cu-jsdeob",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Deobfuscate (unbundle + prettify) Camelot Unchained webpack UI bundles, and extract GraphQL operations.",
+  "scripts": {
+    "deob": "node deob.mjs",
+    "graphql": "node ../api/extract_graphql.mjs"
+  },
+  "dependencies": {
+    "@babel/generator": "^7.29.7",
+    "@babel/parser": "^7.29.7",
+    "@babel/traverse": "^7.29.7",
+    "@babel/types": "^7.29.7",
+    "graphql": "^16.9.0",
+    "prettier": "^3.3.3"
+  }
+}

@@ -1,0 +1,65 @@
+# Camelot Unchained vertex formats (from exe RTTI)
+
+240 formats. Columns: stride(bytes) | skinned | attribute signature
+
+- **12**        Float3
+- **14**        Float3+BoneWeight2
+- **15**        Float3+SNormByte3
+- **16**        Float3+BoneWeight4
+- **16**        Float3+ModelDataOffset
+- **16**        Float3+SNormByte3+BoneIndex1
+- **17**        Float3+SNormByte3+TexIndexShort1
+- **19** [skin] Float3+SNormByte3+BoneIndex2+BoneWeight2
+- **20**        Float3+Float2
+- **20**        Float3+SNormByte3+BoneIndex1+TexWeight4
+- **21** [skin] Float3+SNormByte3+BoneIndex2+BoneWeight2+TexIndexShort1
+- **23** [skin] Float3+SNormByte3+BoneIndex4+BoneWeight4
+- **23**        Float3+SNormByte3+Float2
+- **23**        Float3+SNormByte3+TexIndex4+TexWeight4
+- **24**        Float3+SNormByte3+Float2+BoneIndex1
+- **25** [skin] Float3+SNormByte3+BoneIndex4+BoneWeight4+TexIndexShort1
+- **25**        Float3+SNormByte3+Float2+BoneWeight2
+- **25**        Float3+SNormByte3+Float2+TexIndexShort1
+- **27** [skin] Float3+SNormByte3+BoneIndex2+BoneWeight2+TexIndex4+TexWeight4
+- **27** [skin] Float3+SNormByte3+Float2+BoneIndex2+BoneWeight2
+- **27**        Float3+SNormByte3+Float2+BoneWeight2+TexIndexShort1
+- **27**        Float3+SNormByte3+Float2+BoneWeight4
+- **27**        Float3+SNormByte3+Float2+ModelDataOffset
+- **27**        Float3+SNormByte3+Float2+TexWeight4
+- **28**        Float3+Float4
+- **28**        Float3+SNormByte3+Float2+BoneIndex1+TexWeight4
+- **28**        Float3+SNormByte3+Float2+ModelDataOffset+BoneIndex1
+- **29**        Float3+Float4+BoneIndex1
+- **29** [skin] Float3+SNormByte3+Float2+BoneIndex2+BoneWeight2+TexIndexShort1
+- **29**        Float3+SNormByte3+Float2+BoneWeight4+TexIndexShort1
+- **29**        Float3+SNormByte3+Float2+ModelDataOffset+TexIndexShort1
+- **31** [skin] Float3+SNormByte3+BoneIndex4+BoneWeight4+TexIndex4+TexWeight4
+- **31** [skin] Float3+SNormByte3+Float2+BoneIndex4+BoneWeight4
+- **31** [skin] Float3+SNormByte3+Float2+ModelDataOffset+BoneIndex2+BoneWeight2
+- **31**        Float3+SNormByte3+Float2+TexIndex4+TexWeight4
+- **32** [skin] Float3+Float4+BoneIndex2+BoneWeight2
+- **32**        Float3+SNormByte3+Float2+ModelDataOffset+BoneIndex1+TexWeight4
+- **32**        Float3+ShortN4+Half4+UNormByte4
+- **33** [skin] Float3+SNormByte3+Float2+BoneIndex4+BoneWeight4+TexIndexShort1
+- **33**        Float3+SNormByte3+Float2+BoneWeight2+TexIndex4+TexWeight4
+- **33** [skin] Float3+SNormByte3+Float2+ModelDataOffset+BoneIndex2+BoneWeight2+TexIndexShort1
+- **35** [skin] Float3+SNormByte3+Float2+BoneIndex2+BoneWeight2+TexIndex4+TexWeight4
+- **35**        Float3+SNormByte3+Float2+BoneWeight4+TexIndex4+TexWeight4
+- **35** [skin] Float3+SNormByte3+Float2+ModelDataOffset+BoneIndex4+BoneWeight4
+- **35**        Float3+SNormByte3+Float2+ModelDataOffset+TexIndex4+TexWeight4
+- **36** [skin] Float3+Float4+BoneIndex4+BoneWeight4
+- **37** [skin] Float3+SNormByte3+Float2+ModelDataOffset+BoneIndex4+BoneWeight4+TexIndexShort1
+- **39** [skin] Float3+SNormByte3+Float2+BoneIndex4+BoneWeight4+TexIndex4+TexWeight4
+- **39**        Float3+SNormByte3+Float2+Float4
+- **39** [skin] Float3+SNormByte3+Float2+ModelDataOffset+BoneIndex2+BoneWeight2+TexIndex4+TexWeight4
+- **40**        Float3+SNormByte3+Float2+Float4+BoneIndex1
+- **41**        Float3+SNormByte3+Float2+Float4+TexIndexShort1
+- **43** [skin] Float3+SNormByte3+Float2+Float4+BoneIndex2+BoneWeight2
+- **43** [skin] Float3+SNormByte3+Float2+ModelDataOffset+BoneIndex4+BoneWeight4+TexIndex4+TexWeight4
+- **44**        Float3+SNormByte3+Float2+Float4+BoneIndex1+TexWeight4
+- **45** [skin] Float3+SNormByte3+Float2+Float4+BoneIndex2+BoneWeight2+TexIndexShort1
+- **47** [skin] Float3+SNormByte3+Float2+Float4+BoneIndex4+BoneWeight4
+- **47**        Float3+SNormByte3+Float2+Float4+TexIndex4+TexWeight4
+- **49** [skin] Float3+SNormByte3+Float2+Float4+BoneIndex4+BoneWeight4+TexIndexShort1
+- **51** [skin] Float3+SNormByte3+Float2+Float4+BoneIndex2+BoneWeight2+TexIndex4+TexWeight4
+- **55** [skin] Float3+SNormByte3+Float2+Float4+BoneIndex4+BoneWeight4+TexIndex4+TexWeight4

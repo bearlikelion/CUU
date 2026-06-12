@@ -1,0 +1,26 @@
+query CharacterInfo {
+  myCharacter {
+    ...MyCharacter
+    progression {
+      skillParts {
+        skillPartID
+        level
+        progressionPoints
+      }
+      characterStats {
+        stat
+        bonusPoints
+        progressionPoints
+      }
+    }
+  }
+}
+
+fragment MyCharacter on CUCharacter {
+  id
+  name
+  faction
+  race
+  gender
+  archetype
+}
